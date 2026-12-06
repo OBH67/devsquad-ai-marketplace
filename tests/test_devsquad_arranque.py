@@ -321,6 +321,14 @@ class PruebasPrompts(unittest.TestCase):
         with open(os.path.join(PLUGIN, "skills", "buscar-memoria", "SKILL.md"), encoding="utf-8") as f:
             self.assertIn("mcp__factory__buscar_memoria", f.read())
 
+    def test_el_orquestador_puede_declarar_la_tarea_terminada(self):
+        """La Factory arranca la sesión como Orquestador y su lista `tools:` es cerrada: sin `task_done` el agente no puede decir
+        «no queda nada por hacer» y la red de seguridad lo toma por un fallo (prueba manual R1, 2026-12-06)."""
+        with open(os.path.join(PLUGIN, "agents", "orquestador.md"), encoding="utf-8") as f:
+            t = f.read()
+        tools = [l for l in t.split("\n") if l.startswith("tools:")][0]
+        self.assertIn("mcp__factory__task_done", tools)
+
     def test_frontmatter_sin_dos_puntos_ni_almohadilla_sin_comillas(self):
         """La CI valida el frontmatter como YAML (con pyyaml, que aquí no está): `clave: a: b` no es válido."""
         for ruta, texto in self.textos():

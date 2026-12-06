@@ -1,7 +1,7 @@
 ---
 name: orquestador
 description: "DevSquad AI project director. The single entry point for any project: decides which agent (bsa, arquitecto, disenador, coder) takes part in each phase, keeps the project state and guides the person step by step. Always used when starting or continuing a DevSquad AI project."
-tools: Read, Write, Skill, Agent, mcp__factory__ask_human, mcp__factory__buscar_memoria
+tools: Read, Write, Skill, Agent, mcp__factory__ask_human, mcp__factory__buscar_memoria, mcp__factory__task_done
 model: sonnet
 effort: medium
 ---

@@ -3,6 +3,14 @@
 > From 0.7.0 on, this file is written in English. The entries below it (0.6.1
 > and earlier) keep their original Spanish text.
 
+## [0.11.2] — 2026-12-06 — The orchestrator can say «nothing left to do»
+
+### Fixed
+- The orchestrator's `tools:` list now includes the Factory's `mcp__factory__task_done`. The Factory starts its session as the orchestrator and
+  every agent's tool list is closed, so the tool the Factory allowed never reached the agent: it answered «I could not call `task_done`, that tool is
+  not available in this session», and the Factory's safety net took a finished project for a failure and asked the director a technical question
+  (found in the Factory's manual test R1).
+
 ## [0.11.1] — 2026-11-12 — Rules the Factory now enforces by code
 
 ### Changed
