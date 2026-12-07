@@ -7,7 +7,7 @@ on:
 
 jobs:
   validate-syntax:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04    # fijo: `ubuntu-latest` pasó a 26.04, que ya no trae Python 3.8 ni 3.9 (setup-python)
     steps:
       - uses: actions/checkout@v4
 
@@ -47,7 +47,7 @@ jobs:
 
   pruebas-comportamiento:
     name: pruebas-comportamiento (python ${{ matrix.python }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04    # fijo: 24.04 trae de Python 3.8 a 3.13; `ubuntu-latest` (26.04) solo desde 3.10
     strategy:
       fail-fast: false
       matrix:
